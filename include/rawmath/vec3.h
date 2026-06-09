@@ -1,5 +1,14 @@
 #pragma once
 
+#define VEC3_ZERO (vec3_t){0.0f, 0.0f, 0.0f}
+#define VEC3_ONE (vec3_t){1.0f, 1.0f, 1.0f}
+#define VEC3_UP (vec3_t){0.0f, 1.0f, 0.0f}
+#define VEC3_DOWN (vec3_t){0.0f, -1.0f, 0.0f}
+#define VEC3_LEFT (vec3_t){-1.0f, 0.0f, 0.0f}
+#define VEC3_RIGHT (vec3_t){1.0f, 0.0f, 0.0f}
+#define VEC3_FORWARD (vec3_t){0.0f, 0.0f, -1.0f}
+#define VEC3_BACK (vec3_t){0.0f, 0.0f, 1.0f}
+
 typedef struct vec3
 {
     float x;
@@ -19,8 +28,7 @@ void vec3_print(vec3_t v, const char *txt);
 void vec3_scale(float scalar, vec3_t *v);
 void vec3_negate(vec3_t *v);
 void vec3_reflect(vec3_t *r, const vec3_t a, const vec3_t b);
-void vec3_normalize(vec3_t *v);
+int vec3_normalize(vec3_t *v);
 vec3_t vec3_lerp(vec3_t a, vec3_t b, float t);
 float vec3_magnitude_sq(vec3_t v);
-float vec3_clamp(float val, float min, float max);
 vec3_t vec3_mul(const vec3_t a, const vec3_t b);

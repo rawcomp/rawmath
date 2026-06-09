@@ -46,7 +46,7 @@ void vec3_scale(float scalar, vec3_t *v)
 
 int vec3_equals(vec3_t a, vec3_t b)
 {
-    return ((fabsf(a.x - b.x) < VEC3_EPSILON) && (fabsf(a.y - b.y) < VEC3_EPSILON) && (fabsf(a.z - b.z) < VEC3_EPSILON))
+    return ((fabsf(a.x - b.x) < RM_EPSILON) && (fabsf(a.y - b.y) < RM_EPSILON) && (fabsf(a.z - b.z) < RM_EPSILON))
                ? 1
                : 0;
 }
@@ -92,29 +92,18 @@ vec3_t vec3_lerp(vec3_t a, vec3_t b, float t)
     return vec3_create(a.x + (b.x - a.x) * t, a.y + (b.y - a.y) * t, a.z + (b.z - a.z) * t);
 }
 
-void vec3_normalize(vec3_t *v)
+int vec3_normalize(vec3_t *v)
 {
     float magnitude = vec3_magnitude(*v);
-    if (magnitude > VEC3_EPSILON)
+    if (magnitude > RM_EPSILON)
     {
         float inv_magnitude = 1.0f / magnitude;
         v->x *= inv_magnitude;
         v->y *= inv_magnitude;
         v->z *= inv_magnitude;
+        return 1;
     }
-}
-
-float vec3_clamp(float val, float min, float max)
-{
-    if (val < min)
-    {
-        val = min;
-    }
-    else if (val > max)
-    {
-        val = max;
-    }
-    return val;
+    return 0;
 }
 
 void vec3_print(vec3_t v, const char *txt)

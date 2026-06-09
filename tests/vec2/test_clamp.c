@@ -9,9 +9,9 @@ int main(void)
     float min = 0.0f;
     float max = 10.0f;
 
-    assert(fabsf(vec2_clamp_float(-5.0f, min, max) - 0.0f) < VEC2_EPSILON);
-    assert(fabsf(vec2_clamp_float(12.0f, min, max) - 10.0f) < VEC2_EPSILON);
-    assert(fabsf(vec2_clamp_float(5.0f, min, max) - 5.0f) < VEC2_EPSILON);
+    assert(fabsf(rm_clamp(-5.0f, min, max) - 0.0f) < RM_EPSILON);
+    assert(fabsf(rm_clamp(12.0f, min, max) - 10.0f) < RM_EPSILON);
+    assert(fabsf(rm_clamp(5.0f, min, max) - 5.0f) < RM_EPSILON);
 
     printf("clamp_test passed!\n");
     return 0;

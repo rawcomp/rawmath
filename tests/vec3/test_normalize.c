@@ -21,7 +21,7 @@ int main(void)
     vec3_t expected_v3 = vec3_create(1.0f / 3.0f, 2.0f / 3.0f, 2.0f / 3.0f);
     assert(vec3_equals(v3, expected_v3));
 
-    assert(fabsf(vec3_magnitude(v3) - 1.0f) < VEC3_EPSILON);
+    assert(fabsf(vec3_magnitude(v3) - 1.0f) < RM_EPSILON);
 
     vec3_t v4 = vec3_create(0.0f, 0.0f, 0.0f);
     vec3_normalize(&v4);

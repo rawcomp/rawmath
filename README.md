@@ -38,7 +38,7 @@ mat4_scale(&model, &model, 2.0f, 2.0f, 2.0f);
 | `vec2_magnitude_sq(v)` | Returns squared length |
 | `vec2_normalize(v)` | Normalizes in-place |
 | `vec2_scale(v, s)` | Scales by scalar `s` |
-| `vec2_reflect(r, a, n)` | Reflection (n must be normalized) |
+| `vec2_reflect(r, a, n)` | Reflection (normal `n` is normalized internally) |
 | `vec2_lerp(a, b, t)` | Linear interpolation |
 | `vec2_clamp_float(v, min, max)` | Clamps each component between `min` and `max` |
 | `vec2_equals(a, b)` | Compares vectors within epsilon |
@@ -57,7 +57,7 @@ mat4_scale(&model, &model, 2.0f, 2.0f, 2.0f);
 | `vec3_normalize(v)` | Normalizes in-place |
 | `vec3_magnitude(v)` | Returns the length |
 | `vec3_lerp(a, b, t)` | Linear interpolation |
-| `vec3_reflect(r, a, n)` | Reflection (n must be normalized) |
+| `vec3_reflect(r, a, n)` | Reflection (normal `n` is normalized internally) |
 
 ### mat4
 
@@ -65,6 +65,7 @@ mat4_scale(&model, &model, 2.0f, 2.0f, 2.0f);
 |---|---|
 | `mat4_identity(dest)` | Sets identity matrix |
 | `mat4_mul(dest, a, b)` | Matrix multiplication |
+| `mat4_mul_vec4(m, v)` | Multiplies a matrix by a vec4 |
 | `mat4_scale(dest, a, sx, sy, sz)` | Scale transformation |
 | `mat4_transpose(dest, a)` | Transpose |
 | `mat4_add(dest, a, b)` | Element-wise addition |
@@ -85,7 +86,7 @@ Matrices are stored in **column-major** order, matching OpenGL convention.
 
 ## Roadmap
 
-- [ ] `vec4` support
+- [x] `vec4` support
 - [ ] quaternion utilities
 - [ ] `mat3` support
 - [ ] update examples / docs

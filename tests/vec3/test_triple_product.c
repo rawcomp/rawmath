@@ -11,7 +11,7 @@ int main(void)
     vec3_t c = vec3_create(7.0f, -9.0f, 10.0f);
     float r = vec3_triple_product(a, b, c);
 
-    assert(fabsf(r - -131.0f) < VEC3_EPSILON);
+    assert(fabsf(r - -131.0f) < RM_EPSILON);
 
     printf("add_test passed!\n");
     return 0;

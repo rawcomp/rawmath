@@ -10,8 +10,8 @@ int main(void)
 
     vec2_negate(&v);
 
-    assert(fabsf(v.x + 1.0f) < VEC2_EPSILON);
-    assert(fabsf(v.y - 2.0f) < VEC2_EPSILON);
+    assert(fabsf(v.x + 1.0f) < RM_EPSILON);
+    assert(fabsf(v.y - 2.0f) < RM_EPSILON);
 
     printf("negate_test passed!\n");
     return 0;

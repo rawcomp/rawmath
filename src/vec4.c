@@ -3,6 +3,16 @@
 #include <rawmath/vec4.h>
 #include <stdio.h>
 
+vec4_t vec4_from_vec3(vec3_t v, float w)
+{
+    return (vec4_t){v.x, v.y, v.z, w};
+}
+
+vec3_t vec3_from_vec4(vec4_t v)
+{
+    return (vec3_t){v.x, v.y, v.z};
+}
+
 vec4_t vec4_create(float x, float y, float z, float w)
 {
     vec4_t vec = {x, y, z, w};
@@ -39,10 +49,10 @@ void vec4_scale(float scalar, vec4_t *v)
 
 int vec4_equals(vec4_t a, vec4_t b)
 {
-    return ((fabsf(a.x - b.x) < VEC4_EPSILON) &&
-    (fabsf(a.y - b.y) < VEC4_EPSILON) &&
-    (fabsf(a.z - b.z) < VEC4_EPSILON) &&
-    (fabsf(a.w - b.w) < VEC4_EPSILON))
+    return ((fabsf(a.x - b.x) < RM_EPSILON) &&
+    (fabsf(a.y - b.y) < RM_EPSILON) &&
+    (fabsf(a.z - b.z) < RM_EPSILON) &&
+    (fabsf(a.w - b.w) < RM_EPSILON))
     ? 1
     : 0;
 }
@@ -89,30 +99,19 @@ vec4_t vec4_lerp(vec4_t a, vec4_t b, float t)
                        a.w + (b.w - a.w) * t);
 }
 
-void vec4_normalize(vec4_t *v)
+int vec4_normalize(vec4_t *v)
 {
     float magnitude = vec4_magnitude(*v);
-    if (magnitude > VEC4_EPSILON)
+    if (magnitude > RM_EPSILON)
     {
         float inv_magnitude = 1.0f / magnitude;
         v->x *= inv_magnitude;
         v->y *= inv_magnitude;
         v->z *= inv_magnitude;
         v->w *= inv_magnitude;
+        return 1;
     }
-}
-
-float vec4_clamp(float val, float min, float max)
-{
-    if (val < min)
-    {
-        val = min;
-    }
-    else if (val > max)
-    {
-        val = max;
-    }
-    return val;
+    return 0;
 }
 
 void vec4_print(vec4_t v, const char *txt)

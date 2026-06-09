@@ -10,7 +10,7 @@ int main(void)
     vec2_t b = vec2_create(3.0f, 4.0f);
     float dot = vec2_dot_product(a, b);
 
-    assert(fabsf(dot - 11.0f) < VEC2_EPSILON);
+    assert(fabsf(dot - 11.0f) < RM_EPSILON);
 
     printf("dot_product_test passed!\n");
     return 0;
