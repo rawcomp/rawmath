@@ -46,9 +46,8 @@ void vec3_scale(float scalar, vec3_t *v)
 
 int vec3_equals(vec3_t a, vec3_t b)
 {
-    return ((fabsf(a.x - b.x) < RM_EPSILON) && (fabsf(a.y - b.y) < RM_EPSILON) && (fabsf(a.z - b.z) < RM_EPSILON))
-               ? 1
-               : 0;
+    return ((fabsf(a.x - b.x) < RM_EPSILON) && (fabsf(a.y - b.y) < RM_EPSILON) && (fabsf(a.z - b.z) < RM_EPSILON)) ? 1
+                                                                                                                   : 0;
 }
 
 void vec3_negate(vec3_t *v)

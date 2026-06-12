@@ -49,12 +49,10 @@ void vec4_scale(float scalar, vec4_t *v)
 
 int vec4_equals(vec4_t a, vec4_t b)
 {
-    return ((fabsf(a.x - b.x) < RM_EPSILON) &&
-    (fabsf(a.y - b.y) < RM_EPSILON) &&
-    (fabsf(a.z - b.z) < RM_EPSILON) &&
-    (fabsf(a.w - b.w) < RM_EPSILON))
-    ? 1
-    : 0;
+    return ((fabsf(a.x - b.x) < RM_EPSILON) && (fabsf(a.y - b.y) < RM_EPSILON) && (fabsf(a.z - b.z) < RM_EPSILON) &&
+            (fabsf(a.w - b.w) < RM_EPSILON))
+               ? 1
+               : 0;
 }
 
 void vec4_negate(vec4_t *v)
@@ -93,10 +91,7 @@ float vec4_magnitude_sq(vec4_t v)
 
 vec4_t vec4_lerp(vec4_t a, vec4_t b, float t)
 {
-    return vec4_create(a.x + (b.x - a.x) * t,
-                       a.y + (b.y - a.y) * t,
-                       a.z + (b.z - a.z) * t,
-                       a.w + (b.w - a.w) * t);
+    return vec4_create(a.x + (b.x - a.x) * t, a.y + (b.y - a.y) * t, a.z + (b.z - a.z) * t, a.w + (b.w - a.w) * t);
 }
 
 int vec4_normalize(vec4_t *v)

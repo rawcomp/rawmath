@@ -78,33 +78,41 @@ int mat4_inverse(mat4_t *dest, const mat4_t *src)
 
     float inv_det = 1.0f / det;
     mat4_t res;
-    res.m[MAT_IDX(0, 0)] = (src->m[MAT_IDX(1, 1)] * c5 - src->m[MAT_IDX(1, 2)] * c4 + src->m[MAT_IDX(1, 3)] * c3) * inv_det;
+    res.m[MAT_IDX(0, 0)] =
+        (src->m[MAT_IDX(1, 1)] * c5 - src->m[MAT_IDX(1, 2)] * c4 + src->m[MAT_IDX(1, 3)] * c3) * inv_det;
     res.m[MAT_IDX(0, 1)] =
         (-src->m[MAT_IDX(0, 1)] * c5 + src->m[MAT_IDX(0, 2)] * c4 - src->m[MAT_IDX(0, 3)] * c3) * inv_det;
-    res.m[MAT_IDX(0, 2)] = (src->m[MAT_IDX(3, 1)] * s5 - src->m[MAT_IDX(3, 2)] * s4 + src->m[MAT_IDX(3, 3)] * s3) * inv_det;
+    res.m[MAT_IDX(0, 2)] =
+        (src->m[MAT_IDX(3, 1)] * s5 - src->m[MAT_IDX(3, 2)] * s4 + src->m[MAT_IDX(3, 3)] * s3) * inv_det;
     res.m[MAT_IDX(0, 3)] =
         (-src->m[MAT_IDX(2, 1)] * s5 + src->m[MAT_IDX(2, 2)] * s4 - src->m[MAT_IDX(2, 3)] * s3) * inv_det;
 
     res.m[MAT_IDX(1, 0)] =
         (-src->m[MAT_IDX(1, 0)] * c5 + src->m[MAT_IDX(1, 2)] * c2 - src->m[MAT_IDX(1, 3)] * c1) * inv_det;
-    res.m[MAT_IDX(1, 1)] = (src->m[MAT_IDX(0, 0)] * c5 - src->m[MAT_IDX(0, 2)] * c2 + src->m[MAT_IDX(0, 3)] * c1) * inv_det;
+    res.m[MAT_IDX(1, 1)] =
+        (src->m[MAT_IDX(0, 0)] * c5 - src->m[MAT_IDX(0, 2)] * c2 + src->m[MAT_IDX(0, 3)] * c1) * inv_det;
     res.m[MAT_IDX(1, 2)] =
         (-src->m[MAT_IDX(3, 0)] * s5 + src->m[MAT_IDX(3, 2)] * s2 - src->m[MAT_IDX(3, 3)] * s1) * inv_det;
-    res.m[MAT_IDX(1, 3)] = (src->m[MAT_IDX(2, 0)] * s5 - src->m[MAT_IDX(2, 2)] * s2 + src->m[MAT_IDX(2, 3)] * s1) * inv_det;
+    res.m[MAT_IDX(1, 3)] =
+        (src->m[MAT_IDX(2, 0)] * s5 - src->m[MAT_IDX(2, 2)] * s2 + src->m[MAT_IDX(2, 3)] * s1) * inv_det;
 
-    res.m[MAT_IDX(2, 0)] = (src->m[MAT_IDX(1, 0)] * c4 - src->m[MAT_IDX(1, 1)] * c2 + src->m[MAT_IDX(1, 3)] * c0) * inv_det;
+    res.m[MAT_IDX(2, 0)] =
+        (src->m[MAT_IDX(1, 0)] * c4 - src->m[MAT_IDX(1, 1)] * c2 + src->m[MAT_IDX(1, 3)] * c0) * inv_det;
     res.m[MAT_IDX(2, 1)] =
         (-src->m[MAT_IDX(0, 0)] * c4 + src->m[MAT_IDX(0, 1)] * c2 - src->m[MAT_IDX(0, 3)] * c0) * inv_det;
-    res.m[MAT_IDX(2, 2)] = (src->m[MAT_IDX(3, 0)] * s4 - src->m[MAT_IDX(3, 1)] * s2 + src->m[MAT_IDX(3, 3)] * s0) * inv_det;
+    res.m[MAT_IDX(2, 2)] =
+        (src->m[MAT_IDX(3, 0)] * s4 - src->m[MAT_IDX(3, 1)] * s2 + src->m[MAT_IDX(3, 3)] * s0) * inv_det;
     res.m[MAT_IDX(2, 3)] =
         (-src->m[MAT_IDX(2, 0)] * s4 + src->m[MAT_IDX(2, 1)] * s2 - src->m[MAT_IDX(2, 3)] * s0) * inv_det;
 
     res.m[MAT_IDX(3, 0)] =
         (-src->m[MAT_IDX(1, 0)] * c3 + src->m[MAT_IDX(1, 1)] * c1 - src->m[MAT_IDX(1, 2)] * c0) * inv_det;
-    res.m[MAT_IDX(3, 1)] = (src->m[MAT_IDX(0, 0)] * c3 - src->m[MAT_IDX(0, 1)] * c1 + src->m[MAT_IDX(0, 2)] * c0) * inv_det;
+    res.m[MAT_IDX(3, 1)] =
+        (src->m[MAT_IDX(0, 0)] * c3 - src->m[MAT_IDX(0, 1)] * c1 + src->m[MAT_IDX(0, 2)] * c0) * inv_det;
     res.m[MAT_IDX(3, 2)] =
         (-src->m[MAT_IDX(3, 0)] * s3 + src->m[MAT_IDX(3, 1)] * s1 - src->m[MAT_IDX(3, 2)] * s0) * inv_det;
-    res.m[MAT_IDX(3, 3)] = (src->m[MAT_IDX(2, 0)] * s3 - src->m[MAT_IDX(2, 1)] * s1 + src->m[MAT_IDX(2, 2)] * s0) * inv_det;
+    res.m[MAT_IDX(3, 3)] =
+        (src->m[MAT_IDX(2, 0)] * s3 - src->m[MAT_IDX(2, 1)] * s1 + src->m[MAT_IDX(2, 2)] * s0) * inv_det;
 
     *dest = res;
     return 1;
@@ -236,10 +244,14 @@ int mat4_look_at(mat4_t *dest, vec3_t eye, vec3_t center, vec3_t up)
 vec4_t mat4_mul_vec4(const mat4_t *m, vec4_t v)
 {
     vec4_t res;
-    res.x = m->m[MAT_IDX(0, 0)] * v.x + m->m[MAT_IDX(0, 1)] * v.y + m->m[MAT_IDX(0, 2)] * v.z + m->m[MAT_IDX(0, 3)] * v.w;
-    res.y = m->m[MAT_IDX(1, 0)] * v.x + m->m[MAT_IDX(1, 1)] * v.y + m->m[MAT_IDX(1, 2)] * v.z + m->m[MAT_IDX(1, 3)] * v.w;
-    res.z = m->m[MAT_IDX(2, 0)] * v.x + m->m[MAT_IDX(2, 1)] * v.y + m->m[MAT_IDX(2, 2)] * v.z + m->m[MAT_IDX(2, 3)] * v.w;
-    res.w = m->m[MAT_IDX(3, 0)] * v.x + m->m[MAT_IDX(3, 1)] * v.y + m->m[MAT_IDX(3, 2)] * v.z + m->m[MAT_IDX(3, 3)] * v.w;
+    res.x =
+        m->m[MAT_IDX(0, 0)] * v.x + m->m[MAT_IDX(0, 1)] * v.y + m->m[MAT_IDX(0, 2)] * v.z + m->m[MAT_IDX(0, 3)] * v.w;
+    res.y =
+        m->m[MAT_IDX(1, 0)] * v.x + m->m[MAT_IDX(1, 1)] * v.y + m->m[MAT_IDX(1, 2)] * v.z + m->m[MAT_IDX(1, 3)] * v.w;
+    res.z =
+        m->m[MAT_IDX(2, 0)] * v.x + m->m[MAT_IDX(2, 1)] * v.y + m->m[MAT_IDX(2, 2)] * v.z + m->m[MAT_IDX(2, 3)] * v.w;
+    res.w =
+        m->m[MAT_IDX(3, 0)] * v.x + m->m[MAT_IDX(3, 1)] * v.y + m->m[MAT_IDX(3, 2)] * v.z + m->m[MAT_IDX(3, 3)] * v.w;
     return res;
 }
 

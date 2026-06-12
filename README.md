@@ -75,6 +75,22 @@ mat4_scale(&model, &model, 2.0f, 2.0f, 2.0f);
 | `mat4_perspective(dest, fov_y_rad, aspect, near, far)` | Builds perspective projection |
 | `mat4_look_at(dest, eye, center, up)` | Builds view matrix |
 
+### mat3
+
+| Function | Description |
+|---|---|
+| `mat3_identity(dest)` | Sets identity matrix |
+| `mat3_mul(dest, a, b)` | Matrix multiplication |
+| `mat3_mul_vec3(m, v)` | Multiplies a matrix by a vec3 |
+| `mat3_transpose(dest, a)` | Transpose |
+| `mat3_add(dest, a, b)` | Element-wise addition |
+| `mat3_sub(dest, a, b)` | Element-wise subtraction |
+| `mat3_det(m)` | Returns determinant |
+| `mat3_inverse(dest, src)` | Matrix inversion |
+| `mat3_from_mat4(dest, src)` | Extracts 3x3 from 4x4 matrix |
+| `quat_to_mat3(q)` | Converts quaternion to mat3 |
+| `quat_from_mat3(m)` | Converts mat3 to quaternion |
+
 ## Memory Layout
 
 Matrices are stored in **column-major** order, matching OpenGL convention.
@@ -87,8 +103,8 @@ Matrices are stored in **column-major** order, matching OpenGL convention.
 ## Roadmap
 
 - [x] `vec4` support
-- [ ] quaternion utilities
-- [ ] `mat3` support
+- [x] quaternion utilities
+- [x] `mat3` support
 - [ ] update examples / docs
 - [ ] publicar v1.0.0
 

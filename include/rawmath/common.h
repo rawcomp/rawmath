@@ -10,7 +10,9 @@
 
 static inline float rm_clamp(float val, float min, float max)
 {
-    if (val < min) return min;
-    if (val > max) return max;
+    if (val < min)
+        return min;
+    if (val > max)
+        return max;
     return val;
 }

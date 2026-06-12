@@ -5,3 +5,5 @@
 *.out
 *.app
 /tmp
+/build
+/dist
