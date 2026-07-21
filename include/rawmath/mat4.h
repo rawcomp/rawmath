@@ -1,5 +1,6 @@
 #pragma once
 #define MAT_IDX(row, col) ((col) * 4 + (row))
+#include <immintrin.h>
 #include <rawmath/vec3.h>
 #include <rawmath/vec4.h>
 

@@ -4,6 +4,9 @@
 #include <rawmath/vec3.h>
 #include <rawmath/vec4.h>
 #include <stdio.h>
+#if defined(__SSE__)
+#include <xmmintrin.h>
+#endif
 
 void mat4_identity(mat4_t *dest)
 {
@@ -17,6 +20,24 @@ void mat4_identity(mat4_t *dest)
 void mat4_mul(mat4_t *dest, const mat4_t *a, const mat4_t *b)
 {
     mat4_t temp;
+#if defined(__SSE__)
+    __m128 a_col0 = _mm_loadu_ps(&a->m[0]);
+    __m128 a_col1 = _mm_loadu_ps(&a->m[4]);
+    __m128 a_col2 = _mm_loadu_ps(&a->m[8]);
+    __m128 a_col3 = _mm_loadu_ps(&a->m[12]);
+
+    for (int j = 0; j < 4; j++)
+    {
+        __m128 b0 = _mm_set1_ps(b->m[MAT_IDX(0, j)]);
+        __m128 b1 = _mm_set1_ps(b->m[MAT_IDX(1, j)]);
+        __m128 b2 = _mm_set1_ps(b->m[MAT_IDX(2, j)]);
+        __m128 b3 = _mm_set1_ps(b->m[MAT_IDX(3, j)]);
+
+        __m128 col = _mm_add_ps(_mm_add_ps(_mm_mul_ps(a_col0, b0), _mm_mul_ps(a_col1, b1)),
+                                _mm_add_ps(_mm_mul_ps(a_col2, b2), _mm_mul_ps(a_col3, b3)));
+        _mm_storeu_ps(&temp.m[MAT_IDX(0, j)], col);
+    }
+#else
     for (int i = 0; i < 4; i++)
         for (int j = 0; j < 4; j++)
         {
@@ -25,13 +46,23 @@ void mat4_mul(mat4_t *dest, const mat4_t *a, const mat4_t *b)
                 sum += a->m[MAT_IDX(i, k)] * b->m[MAT_IDX(k, j)];
             temp.m[MAT_IDX(i, j)] = sum;
         }
+#endif
     *dest = temp;
 }
 
 void mat4_add(mat4_t *dest, const mat4_t *a, const mat4_t *b)
 {
+#if defined(__SSE__)
+    for (int i = 0; i < 16; i += 4)
+    {
+        __m128 av = _mm_loadu_ps(&a->m[i]);
+        __m128 bv = _mm_loadu_ps(&b->m[i]);
+        _mm_storeu_ps(&dest->m[i], _mm_add_ps(av, bv));
+    }
+#else
     for (int i = 0; i < 16; ++i)
         dest->m[i] = a->m[i] + b->m[i];
+#endif
 }
 
 void mat4_sub(mat4_t *dest, const mat4_t *a, const mat4_t *b)
